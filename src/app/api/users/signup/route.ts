@@ -98,7 +98,6 @@ export async function POST(request: Request) {
         avatar: avatarUrl,
         verifyCode,
         verifyCodeExpiry,
-        isVerified: false,
       });
       await userToUpdate.save();
     } else {

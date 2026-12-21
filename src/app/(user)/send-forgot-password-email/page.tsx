@@ -26,7 +26,7 @@ const SendForgotPasswordEmailPage = () => {
         { email, forgotPasswordUrl }
       );
       toast({ title: "Email sent", description: response.data.message });
-      router.replace(`/forgotPassword/${email}`);
+      router.replace(`/forgot-password/${email}`);
     } catch (error) {
       const axiosError = error as AxiosError<ApiResponse>;
       toast({

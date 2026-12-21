@@ -85,9 +85,8 @@ const SignupPage = () => {
       formData.append("email", data.email);
       formData.append("password", data.password);
 
-      let verifyUrl = "";
       const baseUrl = `${window.location.protocol}//${window.location.host}`;
-      verifyUrl = `${baseUrl}/verify/${data.username}`;
+      const verifyUrl = `${baseUrl}/verify/${data.username}`;
       formData.append("verifyUrl", verifyUrl);
 
       setIsSubmitting(true);
