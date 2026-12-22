@@ -118,7 +118,7 @@ const Page = () => {
             </h2>
 
             <p className="text-gray-500 mt-2 text-center">
-              You haven't placed any orders yet.
+              You haven&apos;t placed any orders yet.
             </p>
 
             <Link

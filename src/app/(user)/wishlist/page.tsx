@@ -63,7 +63,7 @@ const WishlistPage = () => {
             </h2>
 
             <p className="text-gray-500 mt-2 text-center">
-              You haven't added any products to your wishlist yet.
+              You haven&apos;t added any products to your wishlist yet.
             </p>
 
             <Link
