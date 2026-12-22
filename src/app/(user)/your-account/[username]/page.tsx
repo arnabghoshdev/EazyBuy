@@ -177,7 +177,7 @@ const YourAccountPage: React.FC = () => {
                   <img
                     src={
                       user?.avatar ||
-                      "https://res.cloudinary.com/arnabcloudinary/image/upload/v1713075500/EazyBuy/Avatar/upload-avatar.png"
+                      "https://res.cloudinary.com/arnabghoshcloudinary/image/upload/v1797867045/EazyBuy/Avatar/upload-avatar.png"
                     }
                     alt="Avatar"
                     className="w-36 h-36 rounded-full my-5 object-cover shadow-lg"

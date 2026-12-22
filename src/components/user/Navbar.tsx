@@ -117,7 +117,7 @@ const Navbar = () => {
                   className="w-10 h-10 rounded-full mx-2 object-cover"
                   src={
                     session?.user.avatar ||
-                    "https://res.cloudinary.com/arnabcloudinary/image/upload/v1713427478/EazyBuy/Avatar/no-avatar.png"
+                    "https://res.cloudinary.com/arnabghoshcloudinary/image/upload/v1797865898/EazyBuy/Avatar/no-avatar.png"
                   }
                   alt="User Avatar"
                 />

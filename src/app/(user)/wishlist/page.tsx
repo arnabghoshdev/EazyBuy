@@ -4,10 +4,10 @@ import Footer from "@/components/user/Footer";
 import Navbar from "@/components/user/Navbar";
 import NewsLetter from "@/components/user/NewsLetter";
 import axios from "axios";
-import { Heart } from "lucide-react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Heart, HeartOff } from "lucide-react";
 
 type Product = {
   _id: string;
@@ -54,6 +54,26 @@ const WishlistPage = () => {
       <Navbar />
       <div className="p-5 bg-white rounded-lg shadow-md mx-auto w-5/6 my-10">
         <h1 className="text-2xl font-semibold text-center mb-6">My Wishlist</h1>
+        {products.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-16">
+            <HeartOff className="w-20 h-20 text-gray-400 mb-4" />
+
+            <h2 className="text-2xl font-semibold text-gray-700">
+              Your wishlist is empty
+            </h2>
+
+            <p className="text-gray-500 mt-2 text-center">
+              You haven't added any products to your wishlist yet.
+            </p>
+
+            <Link
+              href="/"
+              className="mt-6 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white rounded-lg transition-all"
+            >
+              Continue Shopping
+            </Link>
+          </div>
+        )}
         <div className="grid grid-cols-1 mobile:grid-cols-2 tablet:grid-cols-3 laptop:grid-cols-4 gap-6 justify-center items-center">
           {products.map((product) => (
             <div

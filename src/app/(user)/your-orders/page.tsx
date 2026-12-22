@@ -7,6 +7,8 @@ import NewsLetter from "@/components/user/NewsLetter";
 import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
+import { PackageOpen } from "lucide-react";
+import Link from "next/link";
 
 interface Order {
   _id: string;
@@ -107,6 +109,27 @@ const Page = () => {
       <Announcements />
       <Navbar />
       <div className="p-5 bg-white rounded-xl shadow-md mx-auto w-4/5 my-10">
+        {orders?.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-16">
+            <PackageOpen className="w-20 h-20 text-gray-400 mb-4" />
+
+            <h2 className="text-2xl font-semibold text-gray-700">
+              No orders to show
+            </h2>
+
+            <p className="text-gray-500 mt-2 text-center">
+              You haven't placed any orders yet.
+            </p>
+
+            <Link
+              href="/"
+              className="mt-6 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white rounded-lg transition-all"
+            >
+              Continue Shopping
+            </Link>
+          </div>
+        )}
+
         {orders?.map((order: Order) => (
           <div
             key={order._id}

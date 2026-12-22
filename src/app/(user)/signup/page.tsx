@@ -51,13 +51,14 @@ const SignupPage = () => {
         setUsernameMessage("");
         try {
           const response = await axios.get(
-            `/api/users/check-unique-username?username=${username}`
+            `/api/users/check-unique-username?username=${username}`,
           );
           setUsernameMessage(response.data.message);
         } catch (error) {
           const axiosError = error as AxiosError<ApiResponse>;
           setUsernameMessage(
-            axiosError.response?.data.message ?? "Error while checking username"
+            axiosError.response?.data.message ??
+              "Error while checking username",
           );
         } finally {
           setIsCheckingUsername(false);
@@ -69,10 +70,37 @@ const SignupPage = () => {
   }, [username]);
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const file = e.target.files[0];
-      setAvatar(file);
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      toast({
+        title: "Invalid file type",
+        description: "Only JPG, PNG and WebP images are allowed.",
+        variant: "destructive",
+      });
+
+      e.target.value = "";
+      return;
     }
+
+    if (file.size > MAX_FILE_SIZE) {
+      toast({
+        title: "File too large",
+        description: "Avatar size must not exceed 5 MB.",
+        variant: "destructive",
+      });
+
+      e.target.value = "";
+      return;
+    }
+
+    setAvatar(file);
   };
 
   const onSubmit = async (data: z.infer<typeof signupSchema>) => {
@@ -129,7 +157,7 @@ const SignupPage = () => {
                   />
                 ) : (
                   <img
-                    src="https://res.cloudinary.com/arnabcloudinary/image/upload/v1713075500/EazyBuy/Avatar/upload-avatar.png"
+                    src="https://res.cloudinary.com/arnabghoshcloudinary/image/upload/v1797867045/EazyBuy/Avatar/upload-avatar.png"
                     alt="Upload Avatar"
                     className="w-24 h-24 rounded-full object-cover m-2 shadow-xl"
                   />
@@ -137,7 +165,7 @@ const SignupPage = () => {
                 <input
                   type="file"
                   id="avatar"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   onChange={handleAvatarChange}
                   className="hidden"
                 />
